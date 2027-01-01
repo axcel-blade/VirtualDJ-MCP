@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.0 — 2027-01-02
+
 - First version: control VirtualDJ 2023 and later through its official Network Control plugin. Tools for decks, tempo, key, mixer, stems, loops,
   cues, effects, samples, automix, recording and the library.
 - Installers for Windows and macOS.

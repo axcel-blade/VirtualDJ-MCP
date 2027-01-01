@@ -1,6 +1,6 @@
 {
   "name": "virtualdj-mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "MCP server for VirtualDJ: load and play tracks, sync, mix, loop, cue, apply effects and search the library from any AI assistant",
   "type": "module",
   "main": "dist/index.js",

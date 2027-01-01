@@ -46,7 +46,7 @@ To remove it, close VirtualDJ and run `scripts\install-plugin.ps1 -Uninstall`.
 
 ## One-line installer
 
-Read a script before you run it. The installers need a published release, and there is none yet: install from source for now.
+Read a script before you run it.
 
 Windows (PowerShell):
 
