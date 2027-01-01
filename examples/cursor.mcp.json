@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "virtualdj": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\VirtualDJ-MCP\\dist\\index.js"
+      ],
+      "env": {
+        "VIRTUALDJ_URL": "http://127.0.0.1:8082",
+        "ALLOWED_PATHS": "C:\\Users\\you\\Music"
+      }
+    }
+  }
+}
