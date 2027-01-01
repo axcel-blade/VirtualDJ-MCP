@@ -19,7 +19,7 @@ This project is not affiliated with Atomix Productions, the makers of VirtualDJ.
 AI client ──stdio──> MCP server ──HTTP, 127.0.0.1──> plugin in VirtualDJ
 ```
 
-> **Not released yet.** Tested in VirtualDJ 2018 on Windows. Not tested in VirtualDJ 2023 or later, or on macOS, where it follows
+> Tested in VirtualDJ 2018 on Windows. Not tested in VirtualDJ 2023 or later, or on macOS, where it follows
 > VirtualDJ's documentation and a simulation. See the [test report](docs/TEST_REPORT.md).
 
 ## Install
@@ -31,7 +31,7 @@ You need Node.js 20.12+, pnpm and one of these:
 - **An older VirtualDJ on Windows**, such as 2018. No license is needed: [build and install this project's plugin](docs/INSTALLATION.md#virtualdj-before-2023).
 
 Then install [from source](docs/INSTALLATION.md#from-source).
-After the first release, these one-line installers will work too:
+Or use a one-line installer:
 
 Windows (PowerShell):
 
