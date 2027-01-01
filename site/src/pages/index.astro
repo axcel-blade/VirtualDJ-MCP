@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { href, REPO, toolCount, VERSION } from "../lib/docs";
+
+const site = (Astro.site?.href ?? "").replace(/\/$/, "") + import.meta.env.BASE_URL.replace(/\/$/, "");
+const win = `irm ${site}/install.ps1 | iex`;
+const mac = `curl -fsSL ${site}/install.sh | bash`;
+const tools = toolCount();
+---
+<Layout title="VirtualDJ MCP">
+  <section class="hero">
+    <h1>Prepare your next mix by describing it.</h1>
+    <p class="lede">
+      An MCP server that lets Claude, Cursor and other AI assistants find, load, sync and mix tracks in VirtualDJ on your computer.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Install</a>
+      <a class="btn" href={href("/docs/tools/")}>Browse {tools} tools</a>
+      <a class="btn" href={REPO}>View on GitHub</a>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Install</h2>
+    <div class="install">
+      <div class="card">
+        <h3>Windows</h3>
+        <p>PowerShell. Installs to <code>%LOCALAPPDATA%\VirtualDJMCP</code> and registers it with your AI clients.</p>
+        <div class="cmd"><code>{win}</code><button type="button" data-copy={win}>Copy</button></div>
+      </div>
+      <div class="card">
+        <h3>macOS</h3>
+        <p>Terminal. Installs to <code>~/Library/Application Support/VirtualDJMCP</code> and registers it with your AI clients.</p>
+        <div class="cmd"><code>{mac}</code><button type="button" data-copy={mac}>Copy</button></div>
+      </div>
+    </div>
+    <p class="note">
+      Configures every MCP client it finds: Claude Desktop, Claude Code, Cursor, Windsurf, VS Code (Copilot), Cline, Roo Code,
+      Gemini CLI and Codex. Existing configs are merged, with a backup. <a href={href("/docs/clients/#clients-the-installers-configure")}>Details</a>.
+    </p>
+    <p class="note">
+      Needs Node.js 20.12+, and VirtualDJ 2023 or later with a Pro license, or an older version on Windows with this project's plugin. Tested in VirtualDJ 2018 on Windows only. Read a script before piping it to a shell: <a href={href("/install.ps1")}>install.ps1</a>,
+      <a href={href("/install.sh")}>install.sh</a>. Manual setup: <a href={href("/docs/installation/")}>installation guide</a>.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="what-h">
+    <h2 id="what-h">What it does</h2>
+    <div class="features">
+      <div class="card"><div class="stat">{tools}</div><p>MCP tools for decks, tempo, key, mixer, stems, loops, cues, effects, samples, automix and the library.</p></div>
+      <div class="card"><div class="stat">Local</div><p>The server runs on your computer. It loads music only from folders you allow.</p></div>
+      <div class="card"><div class="stat">Honest</div><p>Changes are read back from VirtualDJ before they are reported. Interrupting a playing track needs your OK.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol class="flow">
+      <li>You ask your assistant for something.</li>
+      <li>The server checks the request.</li>
+      <li>VirtualDJ does the work.</li>
+      <li>The assistant reads back the result.</li>
+    </ol>
+    <p class="note">Details: <a href={href("/docs/architecture/")}>architecture</a>, <a href={href("/docs/examples/")}>example prompts</a>, <a href={href("/docs/limitations/")}>limitations</a>. Current release: <a href={`${REPO}/releases/latest`}>v{VERSION}</a>.</p>
+  </section>
+
+  <script>
+    for (const btn of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+          btn.textContent = "Copied";
+        } catch {
+          btn.textContent = "Select it";
+        }
+        setTimeout(() => (btn.textContent = "Copy"), 1600);
+      });
+    }
+  </script>
+</Layout>
