@@ -4,8 +4,8 @@
 
 | Component | Version |
 |---|---|
-| VirtualDJ | 2023 or later, with a **Pro license** |
-| Network Control | VirtualDJ's own plugin, installed from inside VirtualDJ |
+| VirtualDJ | 2023 or later with a **Pro license**, or [an older version](#virtualdj-before-2023) on Windows |
+| Plugin | VirtualDJ's own Network Control. Older versions use this project's plugin. |
 | Windows or macOS | Any version your VirtualDJ supports |
 | Node.js | 20.12 or later |
 | pnpm | 10, through `corepack enable` |
@@ -21,6 +21,28 @@
    ([CONFIGURATION.md](CONFIGURATION.md)).
 
 These steps follow [VirtualDJ's page about the plugin](https://virtualdj.com/wiki/NetworkControlPlugin.html).
+
+## VirtualDJ before 2023
+
+These versions have no Network Control, so this project has its own small plugin for them. It works on Windows only and was tested
+with VirtualDJ 2018 (build 4514). It does not start in VirtualDJ 2023 or later: use Network Control there.
+
+You need Visual Studio 2019 or later, or its free Build Tools, with *Desktop development with C++*. Install the server
+[from source](#from-source) first. Then close VirtualDJ and run, in the project folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-plugin.ps1
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-plugin.ps1
+```
+
+Use `-Platform x64` with the first command if your VirtualDJ is 64-bit. The second one copies the plugin to
+`Documents\VirtualDJ\Plugins\AutoStart`, creates a password, and writes the address and password to `.env`. Options: `-Port` (8082) and
+`-VirtualDJFolder`. Start VirtualDJ again, and the plugin runs by itself.
+
+To remove it, close VirtualDJ and run `scripts\install-plugin.ps1 -Uninstall`.
 
 ## One-line installer
 

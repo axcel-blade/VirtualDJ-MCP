@@ -149,3 +149,24 @@ describe.each(["mock", "virtualdj"])("server (%s)", (source) => {
     expect(JSON.stringify(messages)).toContain("something slower");
   });
 });
+
+it("handles the differences of VirtualDJ 2018", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "virtualdj-mcp-"));
+  const track = join(dir, "One.mp3");
+  writeFileSync(track, "");
+  const plugin = await startPlugin("password", "4514");
+  const client = await connect({ ALLOWED_PATHS: dir, VIRTUALDJ_ADAPTER: "auto", VIRTUALDJ_URL: plugin.url, VIRTUALDJ_PASSWORD: "password" });
+  try {
+    await call(client, "load_track", { deck: 1, path: track });
+    await call(client, "play_deck", { deck: 1 });
+    expect((await call(client, "unload_deck", { deck: 1, confirm: true })).data).toEqual({ deck: 1, loaded: false });
+    const { data } = await call(client, "set_automix", { on: true, confirm: true });
+    expect(data).toMatchObject({ on: true, tracksInList: null });
+    expect(data.next).toHaveLength(1);
+  } finally {
+    await client.close();
+    plugin.server.closeAllConnections();
+    plugin.server.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -3,8 +3,8 @@ import type { AddressInfo } from "node:net";
 import { MockAdapter } from "../../src/virtualdj/mock-adapter.js";
 
 /** The documented HTTP interface of the Network Control plugin, in front of the simulated VirtualDJ. */
-export async function startPlugin(password?: string): Promise<{ url: string; server: Server; scripts: string[] }> {
-  const vdj = new MockAdapter();
+export async function startPlugin(password?: string, build?: string): Promise<{ url: string; server: Server; scripts: string[] }> {
+  const vdj = new MockAdapter(build);
   const scripts: string[] = [];
   const server = createServer(async (req, res) => {
     const url = new URL(req.url!, "http://x");

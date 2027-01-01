@@ -11,7 +11,7 @@ $keys = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\So
 $apps = @(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^VirtualDJ\b' -and $_.DisplayName -notmatch 'MCP' })
 if (-not $apps) { Write-Warn2 'VirtualDJ is not installed' }
 foreach ($app in $apps) {
-  if ($app.DisplayName -match '(\d{4})' -and [int]$Matches[1] -lt 2023) { Write-Fail "$($app.DisplayName) is too old: Network Control needs VirtualDJ 2023 or later" }
+  if ($app.DisplayName -match '(\d{4})' -and [int]$Matches[1] -lt 2023) { Write-Ok "$($app.DisplayName) ($($app.DisplayVersion)): needs this project's plugin, see docs\INSTALLATION.md#virtualdj-before-2023" }
   else { Write-Ok "$($app.DisplayName) ($($app.DisplayVersion))" }
 }
 if (Get-Process 'virtualdj*' -ErrorAction SilentlyContinue) { Write-Ok 'VirtualDJ is running' } else { Write-Warn2 'VirtualDJ is not running' }
@@ -21,12 +21,12 @@ if (-not $url -and (Test-Path $envFile)) { $url = (Get-Content $envFile | Where-
 if (-not $url) { $url = 'http://127.0.0.1:80' }
 try {
   $answer = Invoke-WebRequest "$($url.TrimEnd('/'))/query?script=get_version" -UseBasicParsing -TimeoutSec 5
-  if ("$($answer.Headers['Content-Type'])" -match 'html') { Write-Warn2 "Another program answers at $url. Give the plugin a free port" } else { Write-Ok "Network Control answers at ${url}: $($answer.Content)" }
+  if ("$($answer.Headers['Content-Type'])" -match 'html') { Write-Warn2 "Another program answers at $url. Give the plugin a free port" } else { Write-Ok "The plugin answers at ${url}: $($answer.Content)" }
 } catch {
   $status = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
-  if ($status -eq 401 -or $status -eq 403) { Write-Ok "Network Control answers at $url and asks for the password" }
+  if ($status -eq 401 -or $status -eq 403) { Write-Ok "The plugin answers at $url and asks for the password" }
   elseif ($status) { Write-Warn2 "$url answers HTTP $status, so it may be another program" }
-  else { Write-Warn2 "Nothing answers at $url. Turn on the Network Control plugin (docs\INSTALLATION.md), or set VIRTUALDJ_URL" }
+  else { Write-Warn2 "Nothing answers at $url. Turn on the plugin (docs\INSTALLATION.md), or set VIRTUALDJ_URL" }
 }
 
 Write-Step 'Server'

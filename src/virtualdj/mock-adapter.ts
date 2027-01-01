@@ -44,6 +44,9 @@ export class MockAdapter implements VdjAdapter {
   private row = 0;
   private automixAt = 0;
 
+  /** With the build of VirtualDJ 2018, "4514", it copies that version's differences. */
+  constructor(private readonly build = "9000") {}
+
   async execute(script: string): Promise<boolean> {
     const { deck, verb, args } = this.parse(script);
     const [a = "", b = "", c = ""] = args;
@@ -76,7 +79,8 @@ export class MockAdapter implements VdjAdapter {
     }
     if (!deck.path) return false;
     switch (verb) {
-      case "unload": Object.assign(deck, emptyDeck(), { values: deck.values }); return true;
+      case "unload": if (this.build === "4514" && deck.playing) return true;
+        Object.assign(deck, emptyDeck(), { values: deck.values }); return true;
       case "play": deck.playing = true; return true;
       case "pause": deck.playing = false; return true;
       case "goto": deck.position = a.endsWith("%") ? (parseFloat(a) / 100) * LENGTH : Math.max(0, deck.position + (Number(a) * 60) / BPM); return true;
@@ -102,12 +106,13 @@ export class MockAdapter implements VdjAdapter {
     if (verb === "automix" || verb === "record") return flag(this.flags.get(verb));
     switch (verb) {
       case "get_version": return "0000-mock";
-      case "get_build": return "0";
+      case "get_build": return this.build;
       case "get_license": return "mock";
       case "get_decks": return String(this.decks.length);
-      case "file_count": return String(a === "automix" ? LIBRARY.length : this.results.length);
+      case "file_count": return String(a === "automix" && this.build !== "4514" ? LIBRARY.length : this.results.length);
+      case "get_browsed_filepath": return this.results[this.row]?.filepath ?? "";
       case "get_browsed_song": return this.results[this.row]?.[a as "title"] ?? "";
-      case "get_automix_song": return LIBRARY[this.automixAt + Number(b) - 1]?.[a as "title"] ?? "";
+      case "get_automix_song": return LIBRARY[this.automixAt + (this.build === "4514" ? 0 : Number(b) - 1)]?.[a as "title"] ?? "";
       case "get_record_time": return this.flags.get("record") ? "00:00:01" : "00:00:00";
       case "get_sampler_bank": return "Mock bank";
       case "get_sampler_count": return "4";

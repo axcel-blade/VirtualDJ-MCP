@@ -26,7 +26,7 @@ export function registerDeckTools(server: McpServer, ctx: ToolContext): void {
     handler: async () => {
       const version = await vdj.text("get_version");
       if (!/^\D{0,20}\d/.test(version)) throw new ToolError("NOT_VIRTUALDJ", `The answer does not look like a VirtualDJ version: ${JSON.stringify(version.slice(0, 80))}. Check VIRTUALDJ_URL.`);
-      return { version, build: await vdj.text("get_build"), license: await vdj.text("get_license"), decks: await deckCount(vdj), musicFolders: ctx.paths.allowedRoots };
+      return { version, build: await vdj.text("get_build"), license: (await vdj.text("get_license")) || null, decks: await deckCount(vdj), musicFolders: ctx.paths.allowedRoots };
     },
   });
 
@@ -78,6 +78,15 @@ export function registerDeckTools(server: McpServer, ctx: ToolContext): void {
       await protectPlaying(vdj, deck, confirm, "Loading another track replaces it.");
       // Large files and network drives take a while to open.
       await vdj.change(script, () => vdj.text(onDeck(deck, "get_filepath")), (loaded) => samePath(loaded, file), 10_000);
+      // VirtualDJ first reports a short, provisional length. Wait until it stays the same.
+      let last: number | null = null;
+      await vdj.settle(async () => {
+        await new Promise((r) => setTimeout(r, 500));
+        const now = await vdj.number(onDeck(deck, "get_songlength"));
+        const steady = Boolean(now) && now === last;
+        last = now;
+        return steady;
+      }, (steady) => steady, 8000);
       return readDeck(vdj, deck);
     },
   });
@@ -90,6 +99,8 @@ export function registerDeckTools(server: McpServer, ctx: ToolContext): void {
     annotations: DESTRUCTIVE,
     handler: async ({ deck, confirm }) => {
       await protectPlaying(vdj, deck, confirm, "Unloading stops it.");
+      // VirtualDJ 2018 accepts unloading a playing deck but leaves the track on it.
+      if (await vdj.flag(onDeck(deck, "play"))) await vdj.change(onDeck(deck, "pause"), () => vdj.flag(onDeck(deck, "play")), (playing) => !playing);
       await vdj.change(onDeck(deck, "unload"), () => vdj.flag(onDeck(deck, "loaded")), (loaded) => !loaded);
       return readDeck(vdj, deck);
     },
