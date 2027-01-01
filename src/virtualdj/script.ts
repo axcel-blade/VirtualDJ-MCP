@@ -13,7 +13,7 @@ const ACTIONS = [
 ];
 const QUERIES = [
   "automix", "crossfader", "cue_name", "cue_pos", "effect_active", "effect_slider", "eq_high", "eq_low", "eq_mid", "file_count",
-  "filter", "get_active_loop", "get_artist", "get_automix_song", "get_bpm", "get_browsed_song", "get_build", "get_decks",
+  "filter", "get_active_loop", "get_artist", "get_automix_song", "get_bpm", "get_browsed_filepath", "get_browsed_song", "get_build", "get_decks",
   "get_effect_name", "get_effect_slider_name", "get_filepath", "get_key", "get_key_modifier", "get_license", "get_pitch_value",
   "get_record_time", "get_sampler_bank", "get_sampler_count", "get_songlength", "get_time", "get_title", "get_version", "has_cue",
   "has_stems", "is_audible", "is_sync", "key_lock", "level", "loaded", "master_volume", "mute_stem", "only_stem", "pfl",

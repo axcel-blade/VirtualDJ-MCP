@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-c4f82a)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-20.12%2B-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![pnpm](https://img.shields.io/badge/packaging-pnpm-F69220?logo=pnpm&logoColor=white)](https://pnpm.io/)
-[![VirtualDJ](https://img.shields.io/badge/VirtualDJ-2023%2B%20Pro-E2231A)](https://virtualdj.com/)
+[![VirtualDJ](https://img.shields.io/badge/VirtualDJ-2018%20%7C%202023%2B%20Pro-E2231A)](https://virtualdj.com/)
 [![MCP](https://img.shields.io/badge/protocol-MCP-555)](docs/ARCHITECTURE.md)
 [![Local only](https://img.shields.io/badge/bridge-localhost%20default-555)](SECURITY.md)
 
@@ -16,18 +16,21 @@ tracks, sync, mix, loop, set cues, apply effects, mute stems and search the libr
 This project is not affiliated with Atomix Productions, the makers of VirtualDJ.
 
 ```
-AI client ──stdio──> MCP server ──HTTP, 127.0.0.1──> Network Control plugin ──> VirtualDJ
+AI client ──stdio──> MCP server ──HTTP, 127.0.0.1──> plugin in VirtualDJ
 ```
 
-> **Not released, and not tested in the real VirtualDJ yet**, on Windows or macOS. The tools follow VirtualDJ's documentation and pass
-> tests against a simulation. Do not use it at a live event. See the [test report](docs/TEST_REPORT.md).
+> **Not released yet.** Tested in VirtualDJ 2018 on Windows. Not tested in VirtualDJ 2023 or later, or on macOS, where it follows
+> VirtualDJ's documentation and a simulation. See the [test report](docs/TEST_REPORT.md).
 
 ## Install
 
-You need VirtualDJ 2023 or later **with a Pro license**, Node.js 20.12+ and pnpm. VirtualDJ's own Network Control plugin makes the
-connection and does not work without that license.
+You need Node.js 20.12+, pnpm and one of these:
 
-First [turn on the plugin in VirtualDJ](docs/INSTALLATION.md#set-up-virtualdj). Then install [from source](docs/INSTALLATION.md#from-source).
+- **VirtualDJ 2023 or later with a Pro license.** VirtualDJ's own Network Control plugin makes the connection:
+  [turn it on](docs/INSTALLATION.md#set-up-virtualdj).
+- **An older VirtualDJ on Windows**, such as 2018. No license is needed: [build and install this project's plugin](docs/INSTALLATION.md#virtualdj-before-2023).
+
+Then install [from source](docs/INSTALLATION.md#from-source).
 After the first release, these one-line installers will work too:
 
 Windows (PowerShell):

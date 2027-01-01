@@ -8,8 +8,8 @@ The client's values win.
 | Variable | Default | Purpose |
 |---|---|---|
 | `VIRTUALDJ_ADAPTER` | `auto` | `auto` uses the real VirtualDJ. `mock` simulates it, for testing. |
-| `VIRTUALDJ_URL` | `http://127.0.0.1:80` | Address of the Network Control plugin. Must be on this computer. |
-| `VIRTUALDJ_PASSWORD` | none | The authentication string set in the plugin |
+| `VIRTUALDJ_URL` | `http://127.0.0.1:80` | Address of the plugin. Must be on this computer. |
+| `VIRTUALDJ_PASSWORD` | none | The plugin's authentication string or password |
 | `VIRTUALDJ_TIMEOUT_MS` | `5000` | How long to wait for each answer from VirtualDJ |
 | `ALLOWED_PATHS` | `~/Music` | Folders to find and load music from, separated by `;`. The server never writes to them. |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |

@@ -288,7 +288,7 @@ _Makes changes._
 
 ## `search_library`
 
-Search VirtualDJ's own browser and read the first results with artist, title, BPM, key and path. Replaces what the user sees in the browser.
+Search VirtualDJ's own browser and read the first results with artist, title, BPM, key and path. BPM and key are null until VirtualDJ has analyzed the track. Replaces what the user sees in the browser.
 
 _Makes changes._
 
@@ -299,7 +299,7 @@ _Makes changes._
 
 ## `get_automix`
 
-See whether automix is running and which tracks come next.
+See whether automix is running and which tracks come next. Before VirtualDJ 2023 this shows only one coming track, only while automix runs, and no list size (null).
 
 _Read-only._
 
@@ -309,7 +309,7 @@ _Read-only._
 
 ## `set_automix`
 
-Start or stop mixing the automix list automatically. Starting takes over the decks, so ask the user first.
+Start or stop mixing the automix list automatically. Starting takes over the decks, so ask the user first. Does nothing while the list is empty: the user adds tracks to it in VirtualDJ.
 
 _Can remove or replace work._
 
@@ -326,7 +326,7 @@ _Makes changes._
 
 ## `set_recording`
 
-Start or stop recording the mix to the file set in VirtualDJ's Record settings. Returns whether it records and for how long.
+Start or stop recording the mix to the file set in VirtualDJ's Record settings. If no file is set there, VirtualDJ opens a save window for the user and this fails. Returns whether it records and for how long.
 
 _Makes changes._
 

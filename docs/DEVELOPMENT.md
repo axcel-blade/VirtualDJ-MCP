@@ -14,13 +14,15 @@ pnpm install
 | `pnpm docs:tools` | Regenerate [TOOLS.md](TOOLS.md). CI fails if it is out of date. |
 | `pnpm pack:release` | Build the release ZIP in `release/`. Run `pnpm build` first. |
 | `pnpm smoke` | Check that the built server starts |
+| `scripts\build-plugin.ps1` | Compile the [plugin for VirtualDJ before 2023](INSTALLATION.md#virtualdj-before-2023) |
 | `pnpm --dir site install`, then `pnpm --dir site dev` | Run the install site |
 
 The folders are described in [ARCHITECTURE.md](ARCHITECTURE.md#code).
 
 ## Adding a tool
 
-1. Find the verb in the [VDJscript list](https://virtualdj.com/manuals/virtualdj/appendix/vdjscriptverbs.html) and add it to `src/virtualdj/script.ts`.
+1. Find the verb in the [VDJscript list](https://virtualdj.com/manuals/virtualdj/appendix/vdjscriptverbs.html) and add it to `src/virtualdj/script.ts`
+   and `virtualdj-scripts/allowlist.h` (also to `TEXTS` there if it answers with text).
    Never add one that runs programs, changes settings, or renames or deletes files.
 2. Simulate it in `mock-adapter.ts`.
 3. Add the tool with `defineTool` in `src/mcp/tools/`. Pick `READ_ONLY`, `WRITE` or `DESTRUCTIVE`. Use `vdj.change` to read

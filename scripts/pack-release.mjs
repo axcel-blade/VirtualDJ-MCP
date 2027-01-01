@@ -24,7 +24,7 @@ if (!existsSync(join(ROOT, "dist", "index.js"))) {
 }
 
 const INCLUDE = [
-  "dist", "examples", "docs", "scripts",
+  "dist", "examples", "docs", "scripts", "virtualdj-scripts",
   "package.json", "pnpm-lock.yaml", ".env.example", "README.md", "LICENSE", "CHANGELOG.md", "SECURITY.md",
 ];
 

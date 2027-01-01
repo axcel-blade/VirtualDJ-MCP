@@ -93,7 +93,7 @@ export function registerMixerTools(server: McpServer, ctx: ToolContext): void {
     annotations: WRITE,
     handler: async ({ deck, stem, action, on }) => {
       await requireLoaded(vdj, deck);
-      if (!(await vdj.flag(onDeck(deck, "has_stems")))) throw new ToolError("NOT_FOUND", `VirtualDJ has no stems for the track on deck ${deck} yet`);
+      if (!(await vdj.flag(onDeck(deck, "has_stems")))) throw new ToolError("NOT_FOUND", `VirtualDJ has no stems for the track on deck ${deck}. Separating can take a while, and VirtualDJ before 2021 has no stems`);
       const script = onDeck(deck, `${action === "mute" ? "mute_stem" : "only_stem"} ${quote(stem)}`);
       const active = await vdj.change(`${script} ${on ? "on" : "off"}`, () => vdj.flag(script), (now) => now === on);
       return { deck, stem, action, on: active };

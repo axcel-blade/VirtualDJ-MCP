@@ -50,6 +50,15 @@ jobs:
           pnpm docs:tools
           git diff --exit-code -- docs/TOOLS.md || { echo "Run 'pnpm docs:tools' and commit the result" >&2; exit 1; }
 
+      - name: Compile the plugin for older versions of VirtualDJ
+        if: matrix.os == 'windows-latest' && matrix.node == 22
+        shell: pwsh
+        run: |
+          foreach ($platform in 'x86', 'x64') {
+            ./scripts/build-plugin.ps1 -Platform $platform
+            if ($LASTEXITCODE) { exit 1 }
+          }
+
       - name: PowerShell script syntax
         if: matrix.node == 22
         shell: pwsh

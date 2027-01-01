@@ -16,6 +16,14 @@ answers `true` or `false`, and `/query` answers with a value.
 Tool calls run one at a time, so the steps of two calls never mix. Some actions have no value to compare, such as playing a sample.
 Their results hold `accepted`, which is VirtualDJ's own answer.
 
+## VirtualDJ before 2023
+
+Those versions have no Network Control. `virtualdj-scripts/` holds a small C++ plugin for them, built on
+[VirtualDJ's plugin interface](https://virtualdj.com/wiki/Plugins_SDKv8.html). It offers the same two addresses, so the server needs no
+other code. It listens on 127.0.0.1 only, does not start without a password, and has its own copy of the verb list
+(`allowlist.h`), which a test compares with the server's. VirtualDJ gives numbers as numbers and texts as texts, so the plugin also
+lists which verbs answer with text.
+
 ## Code
 
 | Path | Purpose |
@@ -27,6 +35,7 @@ Their results hold `accepted`, which is VirtualDJ's own answer.
 | `src/virtualdj/http-adapter.ts` | Connection to the Network Control plugin |
 | `src/virtualdj/mock-adapter.ts` | Simulated VirtualDJ for tests |
 | `src/virtualdj/state.ts` | Reads a deck, and protects playing tracks |
+| `virtualdj-scripts/` | The plugin for VirtualDJ before 2023 |
 | `src/mcp/` | Tools, resources and prompts |
 | `src/schemas/` | Inputs shared by several tools |
 | `src/config/` | Settings from the environment and `.env` |

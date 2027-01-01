@@ -18,6 +18,7 @@ Include the affected version or commit, the steps to reproduce it, and the impac
 - Loading or listing files outside `ALLOWED_PATHS`
 - Sending VirtualDJ a script that is not on the allowlist
 - Leaking the plugin password, or sending it to another computer
+- Reaching the plugin in `virtualdj-scripts/` without its password, or from another computer
 - Tools reporting success for work that did not happen
 
 The security design is in [docs/SECURITY.md](docs/SECURITY.md).
